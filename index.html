@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wildsmile · Recepcionista Virtual</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ink:      #17302e;   /* deep pine — text */
+      --mist:     #f3f7f5;   /* page background */
+      --card:     #ffffff;
+      --teal:     #2f9e8f;   /* primary accent — clean, clinical */
+      --teal-dk:  #1f7a6e;
+      --coral:    #f0876a;   /* warm secondary */
+      --line:     #dde8e4;
+      --muted:    #5c716d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(120% 80% at 50% -10%, #eafaf5 0%, var(--mist) 55%) fixed;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.25rem;
+      line-height: 1.55;
+    }
+
+    .wordmark {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      font-size: 1.35rem;
+      letter-spacing: -0.01em;
+      margin-bottom: 2.5rem;
+    }
+    /* the "smile" — a simple arc, our signature motif */
+    .wordmark svg { width: 30px; height: 30px; display: block; }
+
+    .card {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 3rem 2.75rem 2.75rem;
+      box-shadow: 0 24px 60px -30px rgba(31, 122, 110, 0.35);
+      text-align: center;
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--teal-dk);
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-family: 'Fraunces', serif;
+      font-weight: 500;
+      font-size: clamp(1.9rem, 5vw, 2.6rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+    h1 em { font-style: italic; color: var(--teal); }
+
+    .lede {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 40ch;
+      margin: 0 auto 2rem;
+    }
+
+    .prompts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      text-align: left;
+      background: var(--mist);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1.15rem 1.35rem;
+      margin-bottom: 1.75rem;
+    }
+    .prompts .label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.15rem;
+    }
+    .prompts p {
+      font-size: 0.95rem;
+      display: flex;
+      gap: 0.6rem;
+      align-items: baseline;
+    }
+    .prompts p::before {
+      content: "";
+      flex: none;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--coral);
+      transform: translateY(-2px);
+    }
+
+    .hint {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .hint strong { color: var(--ink); font-weight: 600; }
+
+    .footer {
+      margin-top: 2rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .footer code {
+      font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+      background: #e6efec;
+      padding: 0.12em 0.45em;
+      border-radius: 6px;
+      font-size: 0.9em;
+    }
+
+    /* nudge the ElevenLabs widget a touch off the very corner */
+    elevenlabs-convai { position: fixed; bottom: 1.25rem; right: 1.25rem; z-index: 50; }
+  </style>
+</head>
+<body>
+
+  <div class="wordmark">
+    <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <circle cx="20" cy="20" r="19" stroke="#2f9e8f" stroke-width="2"/>
+      <path d="M12 22c1.8 4 5.3 6 8 6s6.2-2 8-6" stroke="#f0876a"
+            stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+    Wildsmile
+  </div>
+
+  <main class="card">
+    <div class="eyebrow">Recepcionista Virtual</div>
+    <h1>Fale com a <em>Wildsmile</em> — por voz ou por texto</h1>
+    <p class="lede">
+      O assistente atende, responde a perguntas e agenda consultas.
+      Toque no botão no canto para começar.
+    </p>
+
+    <div class="prompts">
+      <span class="label">Experimente dizer ou escrever</span>
+      <p>Olá, estou a ligar para agendar um horário.</p>
+      <p>Quais são os horários de atendimento?</p>
+      <p>Sou um novo paciente — como funciona a primeira consulta?</p>
+    </div>
+
+    <p class="hint">
+      <strong>Voz e texto</strong> estão ambos ativos. Para a voz, permita o acesso ao
+      microfone quando o navegador pedir.
+    </p>
+  </main>
+
+  <p class="footer">
+    Página de teste local · widget servido por ElevenLabs · agente
+    <code>agent_9101ky9knx0qf8wtg5jgj6qeyy1h</code>
+  </p>
+
+  <!-- ── ElevenLabs Conversational AI widget ───────────────────────────── -->
+  <elevenlabs-convai agent-id="agent_9101ky9knx0qf8wtg5jgj6qeyy1h"></elevenlabs-convai>
+  <script src="https://elevenlabs.io/convai-widget/index.js" async type="text/javascript"></script>
+</body>
+</html>
